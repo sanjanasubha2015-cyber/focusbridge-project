@@ -1,0 +1,17 @@
+services:
+  # Backend API Service
+  - type: web
+    name: focusbridge-backend
+    env: node
+    plan: free
+    buildCommand: cd Backend && npm install
+    startCommand: cd Backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: MONGODB_URI
+        sync: false  # Set this in Render dashboard: Your MongoDB Atlas connection string
+      - key: HOST
+        value: 0.0.0.0

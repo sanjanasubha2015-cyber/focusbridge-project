@@ -1,0 +1,906 @@
+/* App Container */
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: linear-gradient(135deg, #FFE4E6 0%, #FFB6C1 50%, #FFD6D9 100%);
+  min-height: 100vh;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(255, 182, 193, 0.5);
+  position: relative;
+  border: 1px solid rgba(255, 182, 193, 0.3);
+}
+
+/* Subtle baby pink accent dots */
+.app::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 182, 193, 0.4);
+  border-radius: 50%;
+  box-shadow: 
+    20px 30px 0 rgba(255, 182, 193, 0.3),
+    40px 60px 0 rgba(255, 182, 193, 0.2),
+    60px 90px 0 rgba(255, 182, 193, 0.15);
+}
+
+.app::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 182, 193, 0.4);
+  border-radius: 50%;
+  box-shadow: 
+    -20px -30px 0 rgba(255, 182, 193, 0.3),
+    -40px -60px 0 rgba(255, 182, 193, 0.2);
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 25px;
+  padding-bottom: 25px;
+  border-bottom: 3px solid #FF69B4;
+  background: linear-gradient(135deg, #FFE4E6 0%, #FFB6C1 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle baby pink accent lines in header */
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.5), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.app-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 182, 193, 0.3) 20%, 
+    rgba(255, 182, 193, 0.5) 50%, 
+    rgba(255, 182, 193, 0.3) 80%, 
+    transparent 100%);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  color: #FF1493;
+  font-weight: 700;
+  text-shadow: 2px 2px 6px rgba(255, 20, 147, 0.4);
+  background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  color: #D81B60;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Main Content */
+.app-main {
+  min-height: 400px;
+  position: relative;
+}
+
+.app-main::before {
+  content: '💗';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  font-size: 100px;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+  animation: float 3s ease-in-out infinite;
+}
+
+.app-main::after {
+  content: '✨';
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  font-size: 80px;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+  animation: float 3s ease-in-out infinite 1.5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Error Alert */
+.error-alert {
+  background: linear-gradient(135deg, #FFE4E6 0%, #FFB6C1 100%);
+  border: 2px solid #FF69B4;
+  color: #D81B60;
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(255, 105, 180, 0.3);
+}
+
+.error-icon {
+  font-size: 1.2rem;
+  color: #FF1493;
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  background: #FFB6C1;
+  border: 1px solid #FF69B4;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: #D81B60;
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background-color: #FF69B4;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Actions Bar */
+.actions-bar {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 15px;
+  background: rgba(255, 182, 193, 0.2);
+  border-radius: 10px;
+  border: 1px solid #FFB6C1;
+  position: relative;
+}
+
+/* Subtle baby pink corner accent */
+.actions-bar::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 20px;
+  height: 20px;
+  border-top: 2px solid rgba(255, 182, 193, 0.4);
+  border-left: 2px solid rgba(255, 182, 193, 0.4);
+  border-radius: 10px 0 0 0;
+}
+
+.actions-bar::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 20px;
+  height: 20px;
+  border-bottom: 2px solid rgba(255, 182, 193, 0.4);
+  border-right: 2px solid rgba(255, 182, 193, 0.4);
+  border-radius: 0 0 10px 0;
+}
+
+/* Filter Controls */
+.filter-controls {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  background: #FFE4E6;
+  border-radius: 8px;
+  border: 1px solid #FFB6C1;
+  position: relative;
+}
+
+/* Subtle baby pink underline accent */
+.filter-controls label::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 15px;
+  width: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255, 182, 193, 0.6), transparent);
+  border-radius: 1px;
+}
+
+.filter-controls label {
+  font-weight: 600;
+  color: #C2185B;
+  font-size: 0.95rem;
+}
+
+.mode-filter {
+  padding: 8px 12px;
+  border: 1px solid #FFB6C1;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  font-family: inherit;
+  color: #D81B60;
+  position: relative;
+}
+
+/* Subtle baby pink accent on select arrow */
+.mode-filter::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid rgba(255, 182, 193, 0.6);
+  pointer-events: none;
+}
+
+.mode-filter:focus {
+  outline: none;
+  border-color: #FF69B4;
+  box-shadow: 0 0 0 3px rgba(255, 182, 193, 0.3);
+}
+
+.mode-filter:hover {
+  border-color: rgba(255, 182, 193, 0.8);
+  box-shadow: 0 2px 6px rgba(255, 182, 193, 0.2);
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle pink shine effect on buttons */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+  color: white;
+  border: 2px solid #FF1493;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-large {
+  padding: 12px 24px;
+  font-size: 1.1rem;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #FFB6C1 0%, #FF91A4 100%);
+  color: #C2185B;
+  border: 2px solid #FF69B4;
+  box-shadow: 0 2px 10px rgba(255, 182, 193, 0.4);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #FF91A4 0%, #FF69B4 100%);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.5);
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, #FFB6C1 0%, #FF91A4 100%);
+  color: #C2185B;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  border: 2px solid #FF69B4;
+  box-shadow: 0 2px 8px rgba(255, 182, 193, 0.3);
+}
+
+.btn-edit:hover {
+  background: linear-gradient(135deg, #FF91A4 0%, #FF69B4 100%);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.5);
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+  color: white;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  border: 2px solid #FF1493;
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.3);
+}
+
+.btn-delete:hover {
+  background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 20, 147, 0.6);
+}
+
+/* Task List */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-item {
+  background: linear-gradient(135deg, #FFF0F5 0%, #FFE4E6 100%);
+  border: 2px solid #FFB6C1;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+  transition: all 0.3s;
+  position: relative;
+}
+
+.task-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #FF69B4 0%, #FF1493 100%);
+  border-radius: 12px 12px 0 0;
+}
+
+/* Subtle baby pink corner accents on task items */
+.task-item::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 182, 193, 0.5);
+  border-radius: 50%;
+  box-shadow: 
+    0 12px 0 rgba(255, 182, 193, 0.4),
+    0 24px 0 rgba(255, 182, 193, 0.3);
+}
+
+.task-item:hover {
+  box-shadow: 0 6px 25px rgba(255, 105, 180, 0.6);
+  transform: translateY(-3px);
+  border-color: #FF69B4;
+  background: linear-gradient(135deg, #FFE4E6 0%, #FFD6D9 100%);
+}
+
+.task-item.completed {
+  opacity: 0.8;
+  background: linear-gradient(135deg, #FFE4E6 0%, #FFD6D9 100%);
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.task-content {
+  flex: 1;
+}
+
+.task-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+/* Subtle baby pink underline accent on task header */
+.task-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 182, 193, 0.5), transparent);
+  border-radius: 1px;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #C2185B;
+  font-weight: 600;
+  position: relative;
+  padding-left: 15px;
+}
+
+/* Subtle baby pink bullet accent before task title */
+.task-title::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: rgba(255, 182, 193, 0.6);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.task-mode {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.mode-support {
+  background: linear-gradient(135deg, #FFE4E6 0%, #FFD6D9 100%);
+  color: #D81B60;
+  border: 2px solid #FFB6C1;
+  box-shadow: 0 2px 8px rgba(255, 182, 193, 0.3);
+}
+
+.mode-manage {
+  background: linear-gradient(135deg, #FFB6C1 0%, #FF91A4 100%);
+  color: #C2185B;
+  border: 2px solid #FF69B4;
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.3);
+}
+
+.task-notes {
+  color: #C2185B;
+  margin: 10px 0;
+  line-height: 1.5;
+  padding-left: 12px;
+  border-left: 2px solid rgba(255, 182, 193, 0.3);
+  position: relative;
+}
+
+/* Subtle baby pink dot accent */
+.task-notes::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 182, 193, 0.4);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 182, 193, 0.6);
+}
+
+.task-meta {
+  margin-top: 15px;
+  position: relative;
+  padding-top: 10px;
+}
+
+/* Subtle baby pink divider accent */
+.task-meta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 182, 193, 0.4), transparent);
+  border-radius: 1px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #C2185B;
+  font-size: 0.9rem;
+  position: relative;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.checkbox-label:hover {
+  background: rgba(255, 182, 193, 0.15);
+}
+
+/* Subtle baby pink accent on checkbox label */
+.checkbox-label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 0;
+  background: rgba(255, 182, 193, 0.5);
+  transition: height 0.2s;
+  border-radius: 1px;
+}
+
+.checkbox-label:hover::after {
+  height: 60%;
+}
+
+.checkbox-label input[type="checkbox"] {
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  accent-color: #FF69B4;
+  border: 2px solid #FFB6C1;
+}
+
+.task-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+  position: relative;
+  padding-left: 10px;
+}
+
+/* Subtle baby pink divider accent */
+.task-actions::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 70%;
+  background: linear-gradient(180deg, transparent, rgba(255, 182, 193, 0.4), transparent);
+}
+
+/* Loading & Empty States */
+.loading-container,
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #C2185B;
+  font-size: 1.1rem;
+  position: relative;
+}
+
+/* Subtle baby pink loading dots animation */
+.loading-container::after {
+  content: '...';
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 182, 193, 0.6);
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.empty-state {
+  background: linear-gradient(135deg, #FFE4E6 0%, #FFD6D9 100%);
+  border-radius: 12px;
+  border: 3px dashed #FF69B4;
+  color: #D81B60;
+  box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+  position: relative;
+}
+
+/* Subtle pink decorative elements in empty state */
+.empty-state::before {
+  content: '💗';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 30px;
+  opacity: 0.2;
+}
+
+.empty-state::after {
+  content: '✨';
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 25px;
+  opacity: 0.2;
+}
+
+/* Task Form */
+.form-container {
+  background: linear-gradient(135deg, #FFF0F5 0%, #FFE4E6 100%);
+  border: 2px solid #FFB6C1;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(255, 182, 193, 0.5);
+  position: relative;
+}
+
+.form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #FF69B4 0%, #FF1493 100%);
+  border-radius: 15px 15px 0 0;
+}
+
+/* Subtle baby pink corner decorations */
+.form-container::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 182, 193, 0.3);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.1), transparent);
+}
+
+.form-container h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  color: #FF1493;
+  font-size: 1.8rem;
+  text-shadow: 1px 1px 3px rgba(255, 182, 193, 0.5);
+  background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #C2185B;
+  font-size: 0.95rem;
+  position: relative;
+  padding-left: 8px;
+}
+
+/* Subtle baby pink accent line on labels */
+.form-group label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(255, 182, 193, 0.5), rgba(255, 182, 193, 0.2));
+  border-radius: 2px;
+}
+
+.required {
+  color: #FF1493;
+}
+
+.form-group input[type="text"],
+.form-group textarea,
+.form-group select {
+  padding: 12px;
+  border: 2px solid #FFB6C1;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.2s;
+  background: white;
+  color: #C2185B;
+}
+
+.form-group input[type="text"]:hover,
+.form-group textarea:hover,
+.form-group select:hover {
+  border-color: #FF69B4;
+  box-shadow: 0 2px 8px rgba(255, 182, 193, 0.3);
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #FF1493;
+  box-shadow: 0 0 0 4px rgba(255, 182, 193, 0.5), 0 2px 10px rgba(255, 105, 180, 0.3);
+  background: #FFF0F5;
+}
+
+.form-group input.error,
+.form-group select.error {
+  border-color: #FF1493;
+}
+
+.error-message {
+  color: #FF1493;
+  font-size: 0.85rem;
+  margin-top: -5px;
+}
+
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: #FF69B4;
+  border: 2px solid #FFB6C1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 182, 193, 0.3);
+  position: relative;
+}
+
+/* Subtle baby pink accent dots between buttons */
+.form-actions::before {
+  content: '•';
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  transform: translateX(-50%);
+  color: rgba(255, 182, 193, 0.4);
+  font-size: 0.8rem;
+}
+
+.submitting-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 228, 230, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  color: #D81B60;
+  backdrop-filter: blur(5px);
+  position: relative;
+}
+
+/* Subtle baby pink loading spinner accent */
+.submitting-overlay::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 182, 193, 0.3);
+  border-top-color: rgba(255, 182, 193, 0.8);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app {
+    padding: 15px;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .task-item {
+    flex-direction: column;
+  }
+
+  .task-actions {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 15px;
+  }
+
+  .form-container {
+    padding: 20px;
+  }
+}
